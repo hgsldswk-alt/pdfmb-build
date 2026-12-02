@@ -33,7 +33,9 @@ enum PDFImport {
     }
 
     static func size(_ url: URL) throws -> Int {
-        guard let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize else { throw Issue.unreadable }
+        var current = url
+        current.removeCachedResourceValue(forKey: .fileSizeKey)
+        guard let size = try current.resourceValues(forKeys: [.fileSizeKey]).fileSize else { throw Issue.unreadable }
         return size
     }
 

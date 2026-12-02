@@ -34,6 +34,20 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(PDFCompressor.maximumRasterPasses, 4)
     }
 
+    func testSizeReadsReplacementAtTheSameURL() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let candidate = folder.appendingPathComponent("candidate.pdf")
+        let first = Data(repeating: 1, count: 2048)
+        let replacement = Data(repeating: 2, count: 512)
+
+        try first.write(to: candidate)
+        XCTAssertEqual(try candidate.resourceValues(forKeys: [.fileSizeKey]).fileSize, first.count)
+        try replacement.write(to: candidate, options: .atomic)
+        XCTAssertEqual(try PDFImport.size(candidate), replacement.count)
+    }
+
     func testQualityStrengthIsMonotonicAndPresetsUseSameMapping() {
         for strength in 1...100 {
             let previous = PDFCompressor.allocation(quality: .custom(strength - 1))
