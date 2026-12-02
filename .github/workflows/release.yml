@@ -17,11 +17,11 @@ on:
         type: boolean
         default: false
 
-concurrency: release
+concurrency: pdf-size-intel-ci
 
 jobs:
   release:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 90
     env:
       PROJECT: PDFMB
