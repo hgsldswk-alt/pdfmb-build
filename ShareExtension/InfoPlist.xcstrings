@@ -1,0 +1,7 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "CFBundleDisplayName": {"extractionState":"manual","localizations":{"en":{"stringUnit":{"state":"translated","value":"PDF Compression"}},"zh-Hans":{"stringUnit":{"state":"translated","value":"PDF 压缩"}},"zh-Hant":{"stringUnit":{"state":"translated","value":"PDF 壓縮"}},"ja":{"stringUnit":{"state":"translated","value":"PDF圧縮"}}}}
+  },
+  "version": "1.0"
+}
